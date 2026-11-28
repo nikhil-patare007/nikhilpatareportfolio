@@ -245,6 +245,39 @@ const SECTIONS_DATA = {
         status: "Active",
         desc: "Prototyping multi-agent coordination pipelines using structured tool calls and persistent memory layers.",
         tags: ["LLMs", "Agentic AI", "Function Calling"]
+      },
+      {
+        title: "LangChain Academy – LangGraph course",
+        subtitle: "LangChain Academy",
+        status: "Completed",
+        desc: "Building agents and multi-step workflows with LangGraph and LangChain.",
+        tags: ["LangChain", "LangGraph", "Agentic AI", "LLMs"]
+      },
+      {
+        title: "DeepLearning.AI – Evaluating Agents & OWASP LLM Top 10",
+        subtitle: "DeepLearning.AI",
+        status: "Completed",
+        desc: "Evaluating AI agent systems with a quick overview of the OWASP LLM Top 10 security risks.",
+        tags: ["AI Agents", "Evaluation", "LLM Security", "OWASP"]
+      },
+      {
+        title: "Cognigy – Foundational Path",
+        subtitle: "Cognigy",
+        status: "Completed",
+        desc: "Foundational conversational AI and virtual agent development with Cognigy.AI.",
+        tags: ["Cognigy", "Conversational AI", "Virtual Agents"]
+      },
+      {
+        title: "The AI Revolution – Part 1",
+        subtitle: "Tim Urban",
+        status: "Resource",
+        tags: ["Artificial Intelligence", "Essay"]
+      },
+      {
+        title: "The AI Revolution – Part 2",
+        subtitle: "Tim Urban",
+        status: "Resource",
+        tags: ["Artificial Intelligence", "Essay"]
       }
     ]
   },
@@ -277,27 +310,6 @@ const SECTIONS_DATA = {
         status: "In Progress",
         desc: "Studying retrieval-augmented generation (RAG) fine-tuning, reasoning topologies, and multimodal inference pipelines.",
         tags: ["GenAI", "Embeddings", "Vector Databases", "Prompt Engineering"]
-      },
-      {
-        title: "LangChain Academy – LangGraph course",
-        subtitle: "LangChain Academy",
-        status: "In Progress",
-        desc: "Building agents and multi-step workflows with LangGraph and LangChain.",
-        tags: ["LangChain", "LangGraph", "Agentic AI", "LLMs"]
-      },
-      {
-        title: "DeepLearning.AI – Evaluating Agents & OWASP LLM Top 10",
-        subtitle: "DeepLearning.AI",
-        status: "In Progress",
-        desc: "Evaluating AI agent systems with a quick overview of the OWASP LLM Top 10 security risks.",
-        tags: ["AI Agents", "Evaluation", "LLM Security", "OWASP"]
-      },
-      {
-        title: "Cognigy – Foundational Path",
-        subtitle: "Cognigy",
-        status: "In Progress",
-        desc: "Foundational conversational AI and virtual agent development with Cognigy.AI.",
-        tags: ["Cognigy", "Conversational AI", "Virtual Agents"]
       }
     ]
   },
