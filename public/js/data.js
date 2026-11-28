@@ -123,17 +123,112 @@ const SECTIONS_DATA = {
   },
 
   reading: {
-    label: "Reading List",
-    title: "Books & Literature",
-    intro: "Books shaping my perspective on physics, systems engineering, philosophy, and computation.",
+    label: "Readings",
+    title: "Readings",
+    intro: "A collection of my most recent readings.",
     colorClass: "panel--red",
     items: [
       {
         title: "The Quantum Divide",
-        subtitle: "Christopher C. Gerry & Kimberly M. Bruno",
-        status: "Reading",
-        desc: "Exploring quantum optical phenomena, wave-particle duality, and the foundations of quantum mechanics.",
-        tags: ["Physics", "Quantum Optics", "Foundations"]
+        subtitle: "Christopher Gerry & Kimberley Bruno",
+        status: "CURRENT",
+        tags: ["Physics"]
+      },
+      {
+        title: "Dune",
+        subtitle: "Frank Herbert",
+        status: "RECENT",
+        tags: ["Science Fiction"]
+      },
+      {
+        title: "Life 3.0",
+        subtitle: "Max Tegmark",
+        status: "RECENT",
+        tags: ["Artificial Intelligence"]
+      },
+      {
+        title: "Why Wall Street Matters",
+        subtitle: "William D. Cohan",
+        status: "RECENT",
+        tags: ["Money"]
+      },
+      {
+        title: "Homo Deus",
+        subtitle: "Yuval Noah Harari",
+        status: "RECENT",
+        tags: ["Philosophy"]
+      },
+      {
+        title: "Zero To One",
+        subtitle: "Peter Thiel & Blake Masters",
+        status: "RECENT",
+        tags: ["Entrepreneurship"]
+      },
+      {
+        title: "The Player Of Games",
+        subtitle: "Iain M. Banks",
+        status: "RECENT",
+        tags: ["Science Fiction"]
+      },
+      {
+        title: "The Theoretical Minimum",
+        subtitle: "Leonard Susskind & George Hrabovsky",
+        status: "RECENT",
+        tags: ["Physics"]
+      },
+      {
+        title: "Consider Phlebas",
+        subtitle: "Iain M. Banks",
+        status: "RECENT",
+        tags: ["Science Fiction"]
+      },
+      {
+        title: "The Big Short",
+        subtitle: "Micheal Lewis",
+        status: "RECENT",
+        tags: ["Money"]
+      },
+      {
+        title: "Big Debt Crises",
+        subtitle: "Ray Dalio",
+        status: "RECENT",
+        tags: ["Money"]
+      },
+      {
+        title: "Superintelligence",
+        subtitle: "Nick Bostrom",
+        status: "RECENT",
+        tags: ["Artificial Intelligence"]
+      },
+      {
+        title: "The Intelligent Investor",
+        subtitle: "Benjamin Graham",
+        status: "RECENT",
+        tags: ["Money"]
+      },
+      {
+        title: "The Master Algorithm",
+        subtitle: "Pedro Domingos",
+        status: "RECENT",
+        tags: ["Artificial Intelligence"]
+      },
+      {
+        title: "Principles",
+        subtitle: "Ray Dalio",
+        status: "RECENT",
+        tags: ["Life & Work"]
+      },
+      {
+        title: "Artemis",
+        subtitle: "Andy Weir",
+        status: "RECENT",
+        tags: ["Science Fiction"]
+      },
+      {
+        title: "The Four",
+        subtitle: "Scott Galloway",
+        status: "RECENT",
+        tags: ["Entrepreneurship"]
       }
     ]
   },
@@ -182,6 +277,27 @@ const SECTIONS_DATA = {
         status: "In Progress",
         desc: "Studying retrieval-augmented generation (RAG) fine-tuning, reasoning topologies, and multimodal inference pipelines.",
         tags: ["GenAI", "Embeddings", "Vector Databases", "Prompt Engineering"]
+      },
+      {
+        title: "LangChain Academy – LangGraph course",
+        subtitle: "LangChain Academy",
+        status: "In Progress",
+        desc: "Building agents and multi-step workflows with LangGraph and LangChain.",
+        tags: ["LangChain", "LangGraph", "Agentic AI", "LLMs"]
+      },
+      {
+        title: "DeepLearning.AI – Evaluating Agents & OWASP LLM Top 10",
+        subtitle: "DeepLearning.AI",
+        status: "In Progress",
+        desc: "Evaluating AI agent systems with a quick overview of the OWASP LLM Top 10 security risks.",
+        tags: ["AI Agents", "Evaluation", "LLM Security", "OWASP"]
+      },
+      {
+        title: "Cognigy – Foundational Path",
+        subtitle: "Cognigy",
+        status: "In Progress",
+        desc: "Foundational conversational AI and virtual agent development with Cognigy.AI.",
+        tags: ["Cognigy", "Conversational AI", "Virtual Agents"]
       }
     ]
   },
