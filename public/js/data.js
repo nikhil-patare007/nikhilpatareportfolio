@@ -271,13 +271,17 @@ const SECTIONS_DATA = {
         title: "The AI Revolution – Part 1",
         subtitle: "Tim Urban",
         status: "Resource",
-        tags: ["Artificial Intelligence", "Essay"]
+        tags: ["Artificial Intelligence", "Essay"],
+        link: "https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html",
+        linkText: "Read Part 1"
       },
       {
         title: "The AI Revolution – Part 2",
         subtitle: "Tim Urban",
         status: "Resource",
-        tags: ["Artificial Intelligence", "Essay"]
+        tags: ["Artificial Intelligence", "Essay"],
+        link: "https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-2.html",
+        linkText: "Read Part 2"
       }
     ]
   },
