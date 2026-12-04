@@ -1,0 +1,439 @@
+/* ============================================================================
+   3D PROTOTYPE CARD — Standalone CSS
+   Copy this into your stylesheet (or link as <link rel="stylesheet" href="css/prototype-3d.css">)
+   ============================================================================ */
+
+/* Card color (cyan) — add alongside your other card--* colors */
+.card--cyan { --c1: #0aa5d6; --c2: #37d0f5; }
+
+/* Fallback brand variable if you don't already define it */
+:root {
+  --brand: #1de9b6;   /* site brand mint — used for loading bar & active part tag */
+}
+
+/* ---------- 3D Manufacturing Showcase viewer ---------- */
+.pv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #1b1b1b;
+  color: #fff;
+  display: none;
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+.pv-modal.open { display: block; }
+.pv-stage { position: absolute; inset: 0; overflow: hidden; }
+.pv-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.pv-stage canvas:active { cursor: grabbing; }
+
+.pv-side {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: min(340px, calc(100% - 40px));
+  max-height: calc(100% - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 3;
+}
+.pv-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 0 14px;
+}
+.pv-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  height: 48px;
+  font: 500 1rem "Montserrat", sans-serif;
+  color: #111;
+}
+.pv-search svg {
+  fill: none;
+  stroke: #6b7bb8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.pv-panel {
+  background: rgba(44, 56, 64, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 16px;
+  padding: 18px;
+  overflow: auto;
+}
+.pv-panel h2 { margin: 0 0 4px; font-size: 1.05rem; }
+.pv-sub { margin: 0 0 14px; color: #9fb0c3; font-size: 0.85rem; }
+.pv-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.pv-list li[hidden] { display: none; }
+.pv-list button {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #9aa4ff;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: 500 0.98rem "Montserrat", sans-serif;
+  cursor: pointer;
+}
+.pv-list button:hover { background: rgba(255, 255, 255, 0.06); }
+.pv-list button.active {
+  color: #fff;
+  font-weight: 700;
+  background: rgba(29, 233, 182, 0.16);
+  border-color: #1de9b6;
+}
+.pv-info {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #d5dde8;
+}
+.pv-tag {
+  display: inline-block;
+  background: var(--brand);
+  color: #04222b;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.pv-info dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.pv-info dt { color: #9fb0c3; } .pv-info dd { margin: 0; }
+
+.pv-btn {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pv-btn:hover { background: rgba(255, 255, 255, 0.22); }
+.pv-close { top: 20px; right: 20px; }
+.pv-reset { top: 20px; right: 76px; }
+
+.pv-zoom {
+  position: absolute;
+  top: 30px;
+  right: 140px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(340px, 35vw);
+}
+.pv-zoom input { flex: 1; accent-color: #1de9b6; }
+
+.pv-label {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  color: #0b2a6b;
+  font-weight: 700;
+  padding: 6px 22px 6px 6px;
+  border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  transform: translate(26px, -50%);
+}
+.pv-label i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0b2a6b;
+  display: grid;
+  place-items: center;
+}
+.pv-label i::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+.pv-label::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 26px;
+  height: 2px;
+  background: #1de9b6;
+}
+
+.pv-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #6c7684;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pv-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: #1b1b1b;
+  text-align: center;
+}
+.pv-loading .bar {
+  width: 260px;
+  height: 6px;
+  border-radius: 3px;
+  background: #333;
+  overflow: hidden;
+}
+.pv-loading .bar b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--brand);
+  transition: width 0.2s;
+}
+.pv-loading.done { display: none; }
+
+/* Card-3D link button (second button inside Prototype card) */
+.card-3d-link {
+  position: absolute !important;
+  left: 8.8cqw;
+  bottom: 11.2cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.6cqw;
+  height: 12.9cqw;
+  padding: 0 3.6cqw 0 5.2cqw;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0b2a6b;
+  border-radius: 2.2cqw;
+  font-size: 4.2cqw;
+  font-weight: 700;
+  font-family: "Montserrat", sans-serif;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.35);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+  z-index: 2;
+}
+.card-3d-link:hover {
+  transform: translateX(6px);
+  box-shadow: 0 14px 24px -10px rgb(0 0 0 / 0.45);
+  background: #fff;
+}
+.card-3d-link .btn__ring {
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border-radius: 50%;
+  border: 0.45cqw solid var(--c1);
+  display: grid;
+  place-items: center;
+  transition: transform 0.45s var(--ease), background 0.3s, border-color 0.3s;
+}
+.card-3d-link .btn__ring svg {
+  width: 70%;
+  height: 70%;
+  fill: none;
+  stroke: var(--c1);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+.card-3d-link:hover .btn__ring {
+  transform: translateX(3px);
+  background: var(--c1);
+}
+.card-3d-link:hover .btn__ring svg {
+  stroke: #fff;
+}
+
+/* Copyright message below bicycle logo in card */
+.card-copyright-message {
+  position: absolute;
+  left: 8.8cqw;
+  top: 50%;
+  width: fit-content;
+  max-width: 80cqw;
+  font-size: 3.2cqw;
+  font-weight: 500;
+  font-family: "Montserrat", sans-serif;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.02em;
+  z-index: 2;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+/* Footer copyright */
+.footer-copyright {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Action button inside panel item card — highlighted to draw attention */
+.item__action-btn {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 24px 0 14px;
+  background: linear-gradient(90deg, var(--cyan), var(--mint));
+  color: #0b2a6b;
+  border: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 800;
+  font-family: "Montserrat", sans-serif;
+  box-shadow: 0 8px 24px -6px rgba(29, 233, 182, 0.45);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+  animation: pv-btn-pulse 2.5s ease-in-out infinite;
+}
+.item__action-btn:hover {
+  animation: none;
+  transform: translateX(8px) scale(1.02);
+  box-shadow: 0 16px 32px -8px rgba(29, 233, 182, 0.6);
+  filter: brightness(1.05);
+}
+.item__action-btn:active {
+  transform: scale(0.97);
+}
+.item__action-btn .btn__ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2.5px solid #0b2a6b;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s, background 0.3s, border-color 0.3s;
+  background: #fff;
+}
+.item__action-btn .btn__ring svg {
+  width: 65%;
+  height: 65%;
+  fill: none;
+  stroke: #0b2a6b;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.item__action-btn:hover .btn__ring {
+  transform: translateX(4px);
+  background: var(--cyan);
+  border-color: #0b2a6b;
+}
+.item__action-btn:hover .btn__ring svg {
+  stroke: #0b2a6b;
+}
+
+@keyframes pv-btn-pulse {
+  0%, 100% {
+    box-shadow: 0 8px 24px -6px rgba(29, 233, 182, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 8px 32px -4px rgba(29, 233, 182, 0.7);
+    transform: scale(1.015);
+  }
+}
+
+/* Floating back button */
+.panel__close {
+  position: fixed !important;
+  top: 24px;
+  right: 24px;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 95;
+}
+
+@media (max-width: 760px) {
+  .pv-zoom { display: none; }
+  .pv-hint {
+    top: max(14px, env(safe-area-inset-top));
+    right: 128px;
+    bottom: auto;
+    left: 12px;
+    display: block;
+    text-align: left;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  .pv-side {
+    top: auto;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    width: auto;
+    max-height: min(42vh, 340px);
+    max-height: min(42dvh, 340px);
+    gap: 8px;
+  }
+  .pv-panel { min-height: 0; padding: 12px; }
+  .pv-search {
+    flex: 0 0 auto;
+    padding: 0 10px;
+    border-radius: 12px;
+  }
+  .pv-search input {
+    height: 36px;
+    font-size: 0.84rem;
+  }
+  .pv-search svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+  }
+  .card-copyright-message { top: 54%; font-size: 2.6cqw; }
+}

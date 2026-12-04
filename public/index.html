@@ -40,6 +40,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/prototype-3d.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -211,10 +221,48 @@
         </a>
 
         <a
+          class="card card--cyan"
+          href="#prototype"
+          data-section="prototype"
+          style="--i: 1"
+        >
+          <svg
+            class="shapes"
+            viewBox="0 0 365 393"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <path
+              class="shape-a"
+              d="M0 120V393H365V245L270 170Q250 152 232 172L160 250Q140 270 120 250L0 120Z"
+            />
+            <circle class="shape-b" cx="300" cy="80" r="58" />
+          </svg>
+          <span class="card__label">Prototype · Interactive 3D</span>
+          <h2 class="card__title">3D Manufacturing Showcase</h2>
+          <p class="card__sub">A browser-based digital twin for exploring motorcycle components</p>
+          <span class="card__icon"
+            ><svg viewBox="0 0 48 48" aria-hidden="true">
+              <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="32" r="7" />
+                <circle cx="37" cy="32" r="7" />
+                <path d="M11 32l8-12h10l8 12M19 20l-3-5h-4M29 20l-2-6h6" />
+              </g>
+              <rect x="18" y="18" width="12" height="6" rx="3" fill="#fff" /></svg
+          ></span>
+          <span class="card-copyright-message">Products and content on this website are protected by copyright © Nikhil Patare. All rights reserved.</span>
+          <span class="btn" id="explore-3d-btn"
+            >Interactive Product Viewer
+            <i class="btn__ring"
+              ><svg viewBox="0 0 24 24"><path d="m10 7 5 5-5 5" /></svg></i
+            ></span>
+        </a>
+
+        <a
           class="card card--red"
           href="#reading"
           data-section="reading"
-          style="--i: 1"
+          style="--i: 2"
         >
           <svg
             class="shapes"
@@ -255,7 +303,7 @@
           class="card card--green"
           href="#ailab"
           data-section="ailab"
-          style="--i: 2"
+          style="--i: 3"
         >
           <svg
             class="shapes"
@@ -301,7 +349,7 @@
           class="card card--dark"
           href="#design"
           data-section="design"
-          style="--i: 3"
+          style="--i: 4"
         >
           <svg
             class="shapes"
@@ -341,7 +389,7 @@
           class="card card--amber"
           href="#learning"
           data-section="learning"
-          style="--i: 4"
+          style="--i: 5"
         >
           <svg
             class="shapes"
@@ -385,7 +433,7 @@
           class="card card--violet"
           href="#notes"
           data-section="notes"
-          style="--i: 5"
+          style="--i: 6"
         >
           <svg
             class="shapes"
@@ -436,6 +484,7 @@
               ><svg viewBox="0 0 24 24"><path d="m10 7 5 5-5 5" /></svg></i
           ></span>
         </a>
+
       </nav>
     </main>
 
@@ -492,6 +541,7 @@
         >
       </div>
       <p>© <span id="year">2026</span> Nikhil Patare · Pune, India</p>
+      <p class="footer-copyright">All Rights Reserved</p>
     </footer>
 
     <!-- Section panel (opened by the cards) -->
@@ -539,5 +589,31 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- 3D Viewer Modal -->
+  <div class="pv-modal" id="pvModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="3D manufacturing showcase">
+    <div class="pv-stage"></div>
+    <div class="pv-loading"><p>Loading 3D model…</p><div class="bar"><b></b></div></div>
+    <aside class="pv-side">
+      <label class="pv-search">
+        <input type="search" placeholder="Search Vehicle/Part" aria-label="Search part" />
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      </label>
+      <div class="pv-panel">
+        <h2>Motorcycle</h2>
+        <p class="pv-sub">Select a part to highlight it</p>
+        <ul class="pv-list"></ul>
+        <div class="pv-info"></div>
+      </div>
+    </aside>
+    <div class="pv-label"><i></i><b></b></div>
+    <div class="pv-zoom"><span aria-hidden="true">−</span><input type="range" min="0" max="1" step="0.001" value="0.5" aria-label="Zoom" /><span aria-hidden="true">+</span></div>
+    <button class="pv-btn pv-reset" type="button" title="Reset view" aria-label="Reset view">⟲</button>
+    <button class="pv-btn pv-close" type="button" aria-label="Close 3D viewer">✕</button>
+    <div class="pv-hint">Drag to rotate · Pinch to zoom in/out</div>
+  </div>
+
+  <script src="js/app-3d-prototype.js"></script>
+  <script type="module" src="js/prototype-viewer.js"></script>
 </body>
 </html>

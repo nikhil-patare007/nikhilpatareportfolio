@@ -333,6 +333,7 @@ img { display: block; max-width: 100%; }
 .panel__items { margin-top: clamp(28px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 22px; }
 
 .item {
+  position: relative;
   background: #fff; color: #161616;
   border-radius: var(--radius); padding: clamp(22px, 2.6vw, 36px);
   opacity: 0; transform: translateY(26px);

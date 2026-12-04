@@ -93,6 +93,13 @@ document.addEventListener("DOMContentLoaded", () => {
         ${item.subtitle ? `<p class="item__sub">${item.subtitle}</p>` : ""}
         <p>${item.desc || ""}</p>
         
+        ${item.action ? `
+          <button class="item__action-btn" type="button" data-action="${item.action.id}">
+            ${item.action.text}
+            <i class="btn__ring"><svg viewBox="0 0 24 24"><path d="m10 7 5 5-5 5" /></svg></i>
+          </button>
+        ` : ""}
+
         ${item.features ? `
           <ul class="feature-list">
             ${item.features.map(f => `<li>✓ ${f}</li>`).join("")}
@@ -122,6 +129,19 @@ document.addEventListener("DOMContentLoaded", () => {
         ` : ""}
       </article>
     `).join("");
+
+    // Bind click events on the newly rendered screenshot thumbnails
+    // Bind action button clicks (e.g. open 3D viewer)
+    panelItems.querySelectorAll(".item__action-btn").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        e.preventDefault();
+        const actionId = btn.getAttribute("data-action");
+        if (actionId === "open-3d" && window.PrototypeViewer) {
+          window.PrototypeViewer.open();
+        }
+      });
+    });
 
     // Bind click events on the newly rendered screenshot thumbnails
     panelItems.querySelectorAll(".shot").forEach(btn => {
